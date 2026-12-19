@@ -1,0 +1,7 @@
+data/
+engine/
+__pycache__/
+*.part
+models/sense.onnx
+models/speaker.onnx
+.env

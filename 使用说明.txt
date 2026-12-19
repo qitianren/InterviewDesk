@@ -1,0 +1,31 @@
+面试复盘  /  Windows 本机版
+
+第一次使用
+安装 Windows 64 位 Python 3.12 和 Python 启动器，先双击 Setup.cmd 安装依赖并下载模型，再双击 Start.cmd。页面未打开时访问 http://127.0.0.1:18427/ 。
+点「看示例报告」即可体验三道虚构面试题。示例音频来自合成语音，报告由 Codex 根据这段录音的校对稿生成。查看示例不会重新调用模型。
+
+记录与复盘
+1. 点「新建面试」，填写公司、岗位、日期时间、薪资和轮次。每轮单独保存。通过「编辑」修改结果或填写个人备注。
+2. 导入你有权处理的录音，选录音里的人数。每场一份录音，最多 2 GB、4 小时。有文字时，也可以直接粘贴，用“面试官：”“我：”分行标记。
+3. 等待本地转写。点击时间回听，修正专有名词和分段。批量指定声音组，或者逐段修改说话人。长录音每约 6 分钟重新分组，不同编号的同一个字母未必是同一人。有人抢话、录音有噪声、声音相近时请重点检查。光标分段的位置按字数估算。
+4. 保存校对，再点「交给 Codex 复盘」。确认后使用 Codex 的 ChatGPT 登录，按当前账号可用额度计量。只发送岗位、轮次和含说话人标记的文字。转写中若有个人信息或保密内容，请在提交前自行删改。原始音频和录音回放副本保留在电脑里。
+5. 查看「逐题点评」，点「只看口播稿」练习。先核对专业结论，再把【】里的内容换成自己的事实。每题四个维度等权，各 0 至 5 分，合计乘 5。总分为可评题目平均分。模型可能误判、漏题，分数仅供练习。
+6. 「导出报告」会下载含公司、岗位、薪资和问答内容的文本文件。修改岗位、轮次或已保存的转写会使旧报告失效，建议先导出。重新分析会再次使用额度。
+
+本机保存
+本地服务只监听这台电脑。关闭页面不会停止处理。点击右上「本机保存」可检查登录、退出服务。退出后再搬移程序或备份。面试文件按场次存放在 data 目录，未加密。若系统已开启文件夹同步，请确认该目录符合你的隐私要求。
+移除录音会删除程序里的原始副本和回听音频，文字和报告保留。删除面试会删除程序内该场所有资料。两种操作都不影响你原先选择的源文件或已经导出的报告。
+转写可离线运行。分析需要网络与 Codex 客户端，请使用 ChatGPT 登录。分析失败时可检查网络和账号额度，确认转写已保存后重试。请勿在分析过程中移动目录或让电脑休眠。
+
+主要组件
+Python 3.12 Windows 虚拟环境、NumPy 2.3.5、PyAV 19.1.0、sherpa-onnx 2.0.4。包和许可文件保存在 engine 及 models 下。
+语音识别使用 SenseVoice Small 的 sherpa-onnx int8 转换版，分段与说话人区分使用 Pyannote segmentation、3D-Speaker ERes2Net 和 Silero VAD。程序运行期间不保存独立的声纹向量。
+https://k2-fsa.github.io/sherpa/onnx/sense-voice/pretrained.html
+https://github.com/k2-fsa/sherpa-onnx
+https://github.com/modelscope/FunASR
+https://huggingface.co/pyannote/segmentation-3.0
+https://github.com/modelscope/3D-Speaker
+https://github.com/snakers4/silero-vad
+https://github.com/PyAV-Org/PyAV
+https://ffmpeg.org/
+https://learn.chatgpt.com/docs/non-interactive-mode

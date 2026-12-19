@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="token" content="@@TOKEN@@">
+<title>面试复盘 · 下一站</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="bar wrap"><button class="brand" data-do="home" aria-label="面试复盘首页"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#126754"/><path d="M8 21v-3m6 9V13m6 19V8m6 17V14m6 8v-4" stroke="#F6F6E8" stroke-width="3.1" stroke-linecap="round"/><circle cx="32" cy="27" r="2" fill="#fbbc64"/></svg>面试复盘</button><span class="subtitle">下一站</span>
+<div class="spacer"></div><button id="system" data-do="system"><i></i>本机保存</button><button class="main" data-do="add" id="new">＋ 新建面试</button></div></header>
+<div class="layout wrap"><aside class="library"><div class="spread"><h2>我的面试 <small id="count">0</small></h2><button data-do="sample" class="link sm">看示例</button></div>
+<div class="search"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="搜索公司或岗位" aria-label="搜索公司或岗位"></div>
+<div class="row filters"><select aria-label="按面试轮次筛选" id="round"></select><select aria-label="按面试结果筛选" id="result"></select></div>
+<div id="records"></div></aside>
+<main id="main"></main></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" hidden role="status"></div><div id="notice" role="alert" hidden></div>
+</body></html>
